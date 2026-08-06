@@ -71,16 +71,16 @@ are independently completable and demoable. Format: `[ID] [P?] [Story] Descripti
 
 ## Phase 4: User Story 2 - View Modes & JSON Tree (P2)
 
-- [ ] T012 [US2] `src/components/cells/ResponseViewTabs.tsx`: Tree | Pretty | Raw |
+- [x] T012 [US2] `src/components/cells/ResponseViewTabs.tsx`: Tree | Pretty | Raw |
   Headers tab strip (session-only state, smart default per content type via T003,
   Tree/Pretty disabled with note for non-JSON/binary); Tailwind semantic utilities +
   a11y (tablist/tab/tabpanel roles, keyboard switching); component tests
   (FR-204/205, FR-209 fallback)
-- [ ] T013 [US2] `src/components/cells/JsonTreeView.tsx`: collapsible nodes from T004
+- [x] T013 [US2] `src/components/cells/JsonTreeView.tsx`: collapsible nodes from T004
   model — type-toned values via theme tokens, indentation guides, collapsed
   key-count/length labels, expand-all/collapse-all with clamp, lazy child rendering
   past the depth guard; component tests incl. deep/large fixtures (FR-206/207/208)
-- [ ] T014 [US2] Pretty + Raw + Headers panes: pretty-printed JSON on `bg-code-bg`,
+- [x] T014 [US2] Pretty + Raw + Headers panes: pretty-printed JSON on `bg-code-bg`,
   Raw byte-exact (SC-202) reusing the existing pre, Headers reusing the Phase 1
   list; binary/empty-body states; component tests
 - [ ] T015 [US2] CHECKPOINT: manual scenarios — JSON/text/HTML/binary responses,

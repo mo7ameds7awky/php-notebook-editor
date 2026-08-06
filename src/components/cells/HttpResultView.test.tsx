@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { HttpResultView } from "./HttpResultView";
 import type { HttpRequestSpec, HttpRunResult } from "../../types/notebook";
 
@@ -45,9 +46,12 @@ describe("HttpResultView metadata summary", () => {
     expect(screen.getByTitle("2026-08-05T19:00:00.000Z")).toBeInTheDocument();
   });
 
-  it("labels the status with its reason phrase and keeps the raw body visible", () => {
+  it("labels the status with its reason phrase and keeps the raw body reachable", async () => {
+    const user = userEvent.setup();
     render(<HttpResultView request={request()} lastRun={succeeded()} running={false} />);
     expect(screen.getByText("HTTP 200 OK")).toBeInTheDocument();
+    // Valid JSON defaults to the Tree view; Raw stays one click away.
+    await user.click(screen.getByRole("tab", { name: "Raw" }));
     expect(screen.getByText('{"ok":true}')).toBeInTheDocument();
   });
 

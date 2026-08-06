@@ -7,6 +7,7 @@ import {
   httpStatusText,
 } from "../../lib/httpExplain";
 import { Badge, type BadgeTone } from "../common/Badge";
+import { ResponseViewTabs } from "./ResponseViewTabs";
 
 function statusTone(statusCode: number): BadgeTone {
   if (statusCode >= 500) return "danger";
@@ -140,24 +141,7 @@ export function HttpResultView({ request, lastRun, running }: HttpResultViewProp
       <SummaryLine request={request} lastRun={lastRun} extras={metaExtras} />
       <ExplanationLine text={explainHttpStatus(response.statusCode)} />
 
-      {response.headers.length > 0 && (
-        <details className="min-w-0 text-xs">
-          <summary className="cursor-pointer select-none text-secondary">
-            Headers ({response.headers.length})
-          </summary>
-          <ul className="mt-1.5 flex list-none flex-col gap-0.5 p-0 font-mono text-muted">
-            {response.headers.map((header, index) => (
-              <li key={index} className="break-all">
-                <span className="text-secondary">{header.name}</span>: {header.value}
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
-
-      <pre className="max-h-80 min-w-0 overflow-auto whitespace-pre-wrap break-words rounded-md bg-code-bg p-3 text-xs">
-        {response.body === "" ? <span className="text-muted">(empty body)</span> : response.body}
-      </pre>
+      <ResponseViewTabs key={lastRun.ranAt} response={response} />
     </div>
   );
 }
